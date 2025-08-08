@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+</head>
+<body>
+    <h2>Lista osób</h2>
+
+  <table border="1">
+    <thead>
+      <tr>
+        <th>Imię</th>
+        <th>Nazwisko</th>
+        <th>Ulica</th>
+        <th>Miasto</th>
+        <th>Kod pocztowy</th>
+      </tr>
+    </thead>
+    <tbody id="Table">
+    </tbody>
+  </table>
+
+  <script>
+    var osoby = [
+      {
+        imie: "Mikołaj",
+        nazwisko: "Przypis",
+        adres: {
+          ulica: "ul. Palmowa 1",
+          miasto: "Wrocław",
+          kod: "60-501"
+        }
+      },
+      {
+        imie: "Anna",
+        nazwisko: "Wisła",
+        adres: {
+          ulica: "ul. Piasta 6",
+          miasto: "Szczecin",
+          kod: "33-012"
+        }
+      },
+      {
+        imie: "Konrad",
+        nazwisko: "Zieliński",
+        adres: {
+          ulica: "ul. Galicyjska 3",
+          miasto: "Warszawa",
+          kod: "40-053"
+        }
+      }
+    ];
+
+    var tabela = document.getElementById("Table");
+    var html = "";
+
+    osoby.forEach(function(osoba) {
+      html += "<tr>";
+      html += "<td>" + osoba.imie + "</td>";
+      html += "<td>" + osoba.nazwisko + "</td>";
+      html += "<td>" + osoba.adres.ulica + "</td>";
+      html += "<td>" + osoba.adres.miasto + "</td>";
+      html += "<td>" + osoba.adres.kod + "</td>";
+      html += "</tr>";
+    });
+
+    tabela.innerHTML = html;
+  </script>
+</body>
+</html>
