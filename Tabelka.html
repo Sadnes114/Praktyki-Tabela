@@ -9,7 +9,7 @@
 <body>
     <h2>Lista osób</h2>
   <input type="text" id="searchInput" placeholder="Szukaj...">
-  
+
   <table border="1">
     <thead>
       <tr>
@@ -35,7 +35,7 @@
     </form>
 
   <script>
-    var osoby = [
+    let osoby = [
       {imie: "Mikołaj", nazwisko: "Przypis", adres: { ulica: "ul. Palmowa 1", miasto: "Wrocław", kod: "60-501"}},
       {imie: "Anna", nazwisko: "Wisła", adres: { ulica: "ul. Piasta 6", miasto: "Szczecin", kod: "33-012"}},
       {imie: "Konrad", nazwisko: "Zieliński", adres: { ulica: "ul. Galicyjska 3", miasto: "Warszawa", kod: "40-053"}}
@@ -45,36 +45,41 @@
    var szukaj = document.getElementById("searchInput");
 
 
-    function odswiezTabele() {
-      var filtr = szukaj.value.toLowerCase();
-      var html = "";
-      for (var i = 0; i < osoby.length; i++) {
-        var o = osoby[i];
-        var tekst = (o.imie + " " + o.nazwisko + " " + o.adres.ulica + " " + o.adres.miasto + " " + o.adres.kod).toLowerCase();
-        if (tekst.includes(filtr)) {
-          html += "<tr><td>" + o.imie + "</td><td>" + o.nazwisko + "</td><td>" + o.adres.ulica + "</td><td>" + o.adres.miasto + "</td><td>" + o.adres.kod + "</td></tr>";
-        }
-      }
-      tabela.innerHTML = html;
+const odswiezTabele = () => {
+  let filtr = szukaj.value.toLowerCase();
+  let html = "";
+  osoby.forEach(o => {
+    let tekst = (o.imie + " " + o.nazwisko + " " + o.adres.ulica + " " + o.adres.miasto + " " + o.adres.kod).toLowerCase();
+    if (tekst.includes(filtr)) {
+      html += `<tr>
+        <td>${o.imie}</td>
+        <td>${o.nazwisko}</td>
+        <td>${o.adres.ulica}</td>
+        <td>${o.adres.miasto}</td>
+        <td>${o.adres.kod}</td>
+      </tr>`;
     }
+    });
+    tabela.innerHTML = html;
+  };
+  document.getElementById("addForm").addEventListener("submit", e => {
+    e.preventDefault();
+    osoby.push({
+      imie: document.getElementById("imie").value,
+      nazwisko: document.getElementById("nazwisko").value,
+      adres: {
+        ulica: document.getElementById("ulica").value,
+        miasto: document.getElementById("miasto").value,
+        kod: document.getElementById("kod").value
+      }
+    });
+    e.target.reset();
+    odswiezTabele();
+  });
 
-    document.getElementById("addForm").addEventListener("submit", function(e) {
-            e.preventDefault();
-            osoby.push({
-                imie: document.getElementById("imie").value,
-                nazwisko: document.getElementById("nazwisko").value,
-                adres: {
-                    ulica: document.getElementById("ulica").value,
-                    miasto: document.getElementById("miasto").value,
-                    kod: document.getElementById("kod").value
-                }
-            });
-            this.reset();
-            odswiezTabele();
-        });
+  szukaj.addEventListener("keyup", () => odswiezTabele());
 
-        szukaj.addEventListener("keyup", odswiezTabele);
-        odswiezTabele();
+  odswiezTabele();
   </script>
 </body>
 </html>
